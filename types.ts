@@ -20,25 +20,12 @@ export interface RouteCoordinate {
   lng: number;
 }
 
-export interface RouteStep {
-  description: string;
-  path: RouteCoordinate[];
-}
-
 export interface Landmark {
   name: string;
   position: RouteCoordinate;
+  floor?: number;
+  internalLandmark?: string;
 }
-
-export type TrafficLevel = 'light' | 'moderate' | 'heavy';
-
-export interface TrafficSegment {
-  path: RouteCoordinate[];
-  level: TrafficLevel;
-  description: string;
-}
-
-// --- New Types for Day Planner ---
 
 export interface ItineraryLocation {
   name: string;
@@ -48,6 +35,8 @@ export interface ItineraryLocation {
   time?: string;
   duration?: string;
   sequence?: number;
+  floor?: number;
+  internalLandmark?: string;
 }
 
 export interface ItineraryRoute {
@@ -56,6 +45,19 @@ export interface ItineraryRoute {
   end: { lat: number; lng: number };
   transport?: string;
   travelTime?: string;
+}
+
+export type TrafficSeverity = 'light' | 'moderate' | 'heavy' | 'accident' | 'closure';
+
+export interface UserTrafficReport {
+  id: string;
+  timestamp: number;
+  severity: TrafficSeverity;
+  location: string;
+  description: string;
+  originalText?: string;
+  reporterName?: string;
+  verificationCount?: number;
 }
 
 export type Language = 'en' | 'or';
